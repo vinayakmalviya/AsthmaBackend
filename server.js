@@ -1,13 +1,23 @@
 import express from 'express';
+import morgan from 'morgan';
+import mongoose from 'mongoose';
+import bodyParser from "body-parser";
+
+import router from './routes/asthmaroutes';
 
 const app = express();
 
-app.get("/", function(req, res) {
-    res.send("Hello World");
-});
+app.use(bodyParser.json());
+
+mongoose.connect("mongodb://localhost/asthma", { useNewUrlParser: true, useUnifiedTopology: true })
+    .then(() => console.log("Database Connected"))
+    .catch((e) => console.log(e));
+
+app.use(morgan('combined'));
+
+app.use("/api", router);
 
 const server = app.listen(3000, () => {
     const { address, port } = server.address();
-    console.log(address);
     console.log(`Server started at http://${address}:${port}`);
 });
