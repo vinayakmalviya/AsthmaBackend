@@ -18,4 +18,13 @@ const addPatient = async (req, res) => {
     }
 }
 
-export { fetchPatients, addPatient };
+const followupPatient = async (req, res) => {
+    try {
+        const followup = await Patient.find({ ...req.body });
+        res.send(followup);
+    } catch(err) {
+        console.log(err);
+    }
+}
+
+export { fetchPatients, addPatient, followupPatient };
