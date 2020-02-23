@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 
 var patientSchema = new Schema({
+    _id: String,
     name: String,
     age: Number,
     gender: String,

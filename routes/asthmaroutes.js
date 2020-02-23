@@ -1,6 +1,6 @@
 import express, { Router } from 'express';
 
-import { fetchPatients, addPatient, followupPatient } from "../controllers/asthmacontroller";
+import { fetchPatients, addPatient, followupPatient, loginUser, registerUser } from "../controllers/asthmacontroller";
 
 const router = Router();
 
@@ -12,5 +12,11 @@ router.route("/addPatient")
 
 router.route("/searchPatient")
     .post(followupPatient);
+
+router.route("/loginUser")
+    .post(loginUser);
+
+router.route("/registerUser")
+    .post(registerUser);
 
 export default router;
