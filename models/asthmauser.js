@@ -1,6 +1,7 @@
 import mongoose, { Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
 
+
 var userSchema = new Schema({
     name: String,
     email: String,

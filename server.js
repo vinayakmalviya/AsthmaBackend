@@ -4,13 +4,14 @@ import mongoose from 'mongoose';
 import bodyParser from "body-parser";
 import cors from 'cors';
 
-import router from './routes/asthmaroutes';
+import asthmarouter from './routes/asthmaroutes';
+import copdrouter from './routes/copdroutes';
 
 const app = express();
 
 app.use(bodyParser.json());
 
-mongoose.connect("mongodb://localhost/asthma", { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect("mongodb://databaseUser:databaseUser@cluster0-shard-00-00-lrc8m.mongodb.net:27017,cluster0-shard-00-01-lrc8m.mongodb.net:27017,cluster0-shard-00-02-lrc8m.mongodb.net:27017/medical_app?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin&retryWrites=true&w=majority", { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log("Database Connected"))
     .catch((e) => console.log(e));
 
@@ -18,9 +19,15 @@ app.use(cors());
 
 app.use(morgan('combined'));
 
-app.use("/api", router);
+app.use("/asthma", asthmarouter);
 
-const server = app.listen(3000, () => {
+app.use("/copd", copdrouter);
+
+app.get("/guds", (req, res) => {
+    res.send("Server Accessible");
+});
+
+const server = app.listen(process.env.PORT || 3000, () => {
     const { address, port } = server.address();
     console.log(`Server started at http://${address}:${port}`);
 });

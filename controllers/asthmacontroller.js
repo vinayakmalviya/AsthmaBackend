@@ -1,4 +1,4 @@
-import Patient from '../models/patient';
+import Patient from '../models/asthmapatient';
 import User from '../models/asthmauser';
 
 const loginUser = async (req, res) => {
@@ -22,11 +22,20 @@ const registerUser = async (req, res) => {
         const { email } = req.body;
 
         const users = await User.findOne({ email });
+
+        var id;
         
-        if(users) return res.send([{ _error: "An account has already been made using the entered Email ID" }]);
+        if(users) return res.send({ type: "error", heading: "Error", _error: "An account has already been made using the entered Email ID" });
 
         const NewUser = new User({ ...req.body });
-        res.send(NewUser.save());
+        
+        NewUser.save((err, usr) => {
+            if(err){
+                return res.send({ type: "error", heading: "Server Error", _error: "Please try again later" });
+            } else {
+                return res.send({ userID: usr._id });
+            }
+        });
     } catch(err) {
         console.log(err);
     }
@@ -52,7 +61,10 @@ const addPatient = async (req, res) => {
 
 const followupPatient = async (req, res) => {
     try {
-        const followup = await Patient.find({ ...req.body });
+        const followup = await Patient.findOne({ ...req.body });
+
+        if(!followup) return res.send({ type: "error", heading: "Error", _error: "Patient Not Found" });
+
         res.send(followup);
     } catch(err) {
         console.log(err);

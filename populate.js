@@ -1,9 +1,10 @@
 import mongoose from 'mongoose';
 
-import Patient from './models/patient';
+import Patient from './models/asthmapatient';
 
 const patients = [
     {
+        _id: 20200223,
         name: "Abcd",
         age: 25,
         gender: "Male",
