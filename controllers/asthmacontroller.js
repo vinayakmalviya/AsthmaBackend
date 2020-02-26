@@ -71,10 +71,21 @@ const followupPatient = async (req, res) => {
     }
 }
 
-/* const updatePatient = async (req, res) => {
+const updatePatient = async (req, res) => {
     try {
-        const { _id,  } = 
-    }
-} */
+        const { _id } = req.params;
+        const patientData = req.body;
 
-export { fetchPatients, addPatient, followupPatient, loginUser, registerUser };
+        console.log(_id);
+
+        console.log("Hello",req.body);
+
+        const updatedPatient = await Patient.findOneAndUpdate({ _id }, patientData, { new: true });
+
+        res.send(updatedPatient);
+    } catch(err) {
+        console.log(err);
+    }
+}
+
+export { fetchPatients, addPatient, followupPatient, loginUser, registerUser, updatePatient };
