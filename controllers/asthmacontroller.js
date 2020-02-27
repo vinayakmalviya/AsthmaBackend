@@ -53,7 +53,15 @@ const fetchPatients = async (req, res) => {
 const addPatient = async (req, res) => {
     try {
         const NewPatient = new Patient({ ...req.body });
-        res.send(NewPatient.save());
+
+        NewPatient.save((err, newP) => {
+            if(err) {
+                console.log(err);
+                return res.send({ type: "error", heading: "Server Error", _error: "Please try again later" });
+            } else {
+                return res.send({ _id: newP._id });
+            }
+        });
     } catch(err) {
         console.log(err);
     }
@@ -75,10 +83,6 @@ const updatePatient = async (req, res) => {
     try {
         const { _id } = req.params;
         const patientData = req.body;
-
-        console.log(_id);
-
-        console.log("Hello",req.body);
 
         const updatedPatient = await Patient.findOneAndUpdate({ _id }, patientData, { new: true });
 

@@ -1,6 +1,8 @@
 import mongoose, { Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
 
+const SALT_WORK_FACTOR = 10;
+
 var userSchema = new Schema({
     name: String,
     email: String,
