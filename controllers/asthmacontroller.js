@@ -22,8 +22,6 @@ const registerUser = async (req, res) => {
         const { email } = req.body;
 
         const users = await User.findOne({ email });
-
-        var id;
         
         if(users) return res.send({ type: "error", heading: "Error", _error: "An account has already been made using the entered Email ID" });
 

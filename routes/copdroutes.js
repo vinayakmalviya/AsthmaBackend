@@ -1,17 +1,17 @@
 import express, { Router } from 'express';
 
-import { loginUser, registerUser } from "../controllers/copdcontroller";
+import { loginUser, registerUser, addPatient, fetchPatients, searchPatient } from "../controllers/copdcontroller";
 
 const router = Router();
 
-/* router.route("/getPatients")
+router.route("/getPatients")
     .get(fetchPatients);
 
 router.route("/addPatient")
     .post(addPatient);
 
 router.route("/searchPatient")
-    .post(followupPatient); */
+    .post(searchPatient);
 
 router.route("/loginUser")
     .post(loginUser);
