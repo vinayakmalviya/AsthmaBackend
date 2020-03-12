@@ -1,5 +1,6 @@
 import User from '../models/copduser';
 import Patient from '../models/copdpatient';
+import shortid from 'shortid';
 
 const loginUser = async (req, res) => {
     try {
@@ -39,9 +40,23 @@ const registerUser = async (req, res) => {
     }
 }
 
+/* const updateUser = async (req, res) => {
+    try {
+        const { _id } = req.params;
+
+        const newData = req.body;
+
+
+    }
+} */
+
 const addPatient = async (req, res) => {
     try {
         const NewPatient = new Patient({ ...req.body });
+
+        const id = shortid.generate();
+
+        NewPatient._id = id;
 
         NewPatient.save((err, newP) => {
             if(err) {
