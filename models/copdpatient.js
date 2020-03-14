@@ -5,6 +5,7 @@ var patientSchema = new Schema({
     name : String,
     age : Number,
     gender : String,
+    mobile_no: Number,
     visit_date: Date,
     symptoms: Array,
     exposure: {

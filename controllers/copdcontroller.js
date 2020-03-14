@@ -40,15 +40,37 @@ const registerUser = async (req, res) => {
     }
 }
 
-/* const updateUser = async (req, res) => {
+const updateUser = async (req, res) => {
     try {
         const { _id } = req.params;
 
-        const newData = req.body;
+        const user = await User.findOne({ _id: _id });
 
+        if(!user){ 
+            return res.send({ _error: "User Not Found" });
+        } else {
+            const userData = req.body;
 
+            Object.keys(userData).forEach( key => {
+                if(key in user) {
+                    user[key] = userData[key];
+                }
+            })
+
+            user.save((err, newU) => {
+                if(err) {
+                    console.log(err);
+                    return res.send({ type: "error", heading: "Server Error", _error: "Please try again later" });
+                } else {
+                    return res.send({ _id: newU._id });
+                }
+            })
+        }
+
+    } catch(err) {
+        console.log(err);
     }
-} */
+}
 
 const addPatient = async (req, res) => {
     try {
@@ -73,10 +95,10 @@ const addPatient = async (req, res) => {
 
 const searchPatient = async (req, res) => {
     try{
-        const { findID, name, age } = req.body;
+        const { findID, name, age, mobile_no } = req.body;
 
         if(findID) {
-            const ids = await Patient.find({ name: name, age: age }, { _id: 1 });
+            const ids = await Patient.find({ name: name, age: age, mobile_no: mobile_no }, { _id: 1, name: 1, age: 1, gender: 1 });
 
             if(!ids) return res.send({ _error: "Patients Not Found" });
 
@@ -107,4 +129,17 @@ const fetchPatients = async (req, res) => {
     }
 }
 
-export { loginUser, registerUser, addPatient, fetchPatients, searchPatient };
+const updatePatient = async(req, res) => {
+    try {
+        const { _id } = req.params._id;
+        const patientData = req.body;
+
+        const updatedPatient = await Patient.findOneAndUpdate(_id, patientData, { new: true });
+
+        res.send(updatedPatient);
+    } catch(err) {
+        console.log(err);
+    }
+};
+
+export { loginUser, registerUser, addPatient, fetchPatients, searchPatient, updatePatient, updateUser };
