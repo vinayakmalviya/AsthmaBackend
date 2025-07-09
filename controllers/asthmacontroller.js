@@ -39,6 +39,38 @@ const registerUser = async (req, res) => {
     }
 }
 
+const updateUser = async (req, res) => {
+    try {
+        const { _id } = req.params;
+
+        const user = await User.findOne({ _id: _id });
+
+        if(!user){ 
+            return res.send({ _error: "User Not Found" });
+        } else {
+            const userData = req.body;
+
+            Object.keys(userData).forEach( key => {
+                if(key in user) {
+                    user[key] = userData[key];
+                }
+            })
+
+            user.save((err, newU) => {
+                if(err) {
+                    console.log(err);
+                    return res.send({ type: "error", heading: "Server Error", _error: "Please try again later" });
+                } else {
+                    return res.send({ _id: newU._id });
+                }
+            })
+        }
+
+    } catch(err) {
+        console.log(err);
+    }
+}
+
 const fetchPatients = async (req, res) => {
     try {
         const patients = await Patient.find();
@@ -65,11 +97,11 @@ const addPatient = async (req, res) => {
     }
 }
 
-const followupPatient = async (req, res) => {
+const searchPatient = async (req, res) => {
     try {
-        const followup = await Patient.findOne({ ...req.body });
+        const followup = await Patient.find({ ...req.body });
 
-        if(!followup) return res.send({ type: "error", heading: "Error", _error: "Patient Not Found" });
+        if(followup.length < 1) return res.send({ type: "error", heading: "Error", _error: "Patient Not Found" });
 
         res.send(followup);
     } catch(err) {
@@ -90,4 +122,4 @@ const updatePatient = async (req, res) => {
     }
 }
 
-export { fetchPatients, addPatient, followupPatient, loginUser, registerUser, updatePatient };
+export { fetchPatients, addPatient, searchPatient, loginUser, registerUser, updatePatient, updateUser };

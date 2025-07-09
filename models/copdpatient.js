@@ -6,7 +6,7 @@ var patientSchema = new Schema({
     age : Number,
     gender : String,
     mobile_no: Number,
-    visit_date: Date,
+    visit_date: String,
     symptoms: Array,
     exposure: {
         host_factors: Array,
@@ -52,7 +52,7 @@ var patientSchema = new Schema({
         algo: String,
         new_treatment: String,
         additional_instr: String,
-        visit_date: Date
+        visit_date: String
     }
 });
 

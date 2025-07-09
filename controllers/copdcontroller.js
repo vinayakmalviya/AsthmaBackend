@@ -95,10 +95,19 @@ const addPatient = async (req, res) => {
 
 const searchPatient = async (req, res) => {
     try{
-        const { findID, name, age, mobile_no } = req.body;
-
+        const { findID, mobile_no, name, age } = req.body;
+        
+        let query = { mobile_no: mobile_no };
+        
+        if(name && age) {
+            query.name = name;
+            query.age = age;
+        }
+        
         if(findID) {
-            const ids = await Patient.find({ name: name, age: age, mobile_no: mobile_no }, { _id: 1, name: 1, age: 1, gender: 1 });
+            if(!mobile_no) return res.send({ _error: "Mobile Number not received" });
+
+            const ids = await Patient.find(query, { _id: 1, name: 1, age: 1, gender: 1 });
 
             if(!ids) return res.send({ _error: "Patients Not Found" });
 
@@ -136,7 +145,11 @@ const updatePatient = async(req, res) => {
 
         const updatedPatient = await Patient.findOneAndUpdate(_id, patientData, { new: true });
 
-        res.send(updatedPatient);
+        if(updatedPatient) {
+            return res.send({ update: true })
+        } else {
+            res.send({ update: false });
+        }
     } catch(err) {
         console.log(err);
     }
