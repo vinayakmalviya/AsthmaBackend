@@ -12,8 +12,7 @@ const app = express();
 
 app.use(bodyParser.json());
 
-mongoose.connect("mongodb://databaseUser:databaseUser@cluster0-shard-00-00-lrc8m.mongodb.net:27017,cluster0-shard-00-01-lrc8m.mongodb.net:27017,cluster0-shard-00-02-lrc8m.mongodb.net:27017/medical_app?ssl=true&replicaSet=Cluster0-shard-0&authSource=admin&retryWrites=true&w=majority", { useNewUrlParser: true, useUnifiedTopology: true })
-// mongoose.connect("mongodb://localhost:27017", { useNewUrlParser: true, useUnifiedTopology: true })
+mongoose.connect("mongodb://localhost:27017", { useNewUrlParser: true, useUnifiedTopology: true })
     .then(() => console.log("Database Connected"))
     .catch((e) => console.log(e));
 
